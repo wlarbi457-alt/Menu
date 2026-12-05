@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Good Thx</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#040a07; --ink:#eafff3; --mute:#85a898;
+  --lime:#c6ff4a; --mint:#19e38a; --cyan:#35d8ff;
+  --glass:rgba(255,255,255,.06); --edge:rgba(255,255,255,.13);
+  --nav:72px;
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--ink);font-family:'Manrope',system-ui,sans-serif}
+body{min-height:100vh;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px calc(var(--nav) + env(safe-area-inset-bottom,0px) + 96px);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;
+  background:radial-gradient(40% 30% at 20% 15%,rgba(25,227,138,.38),transparent 70%),radial-gradient(35% 30% at 85% 30%,rgba(53,216,255,.28),transparent 70%),radial-gradient(40% 30% at 50% 90%,rgba(198,255,74,.22),transparent 70%);
+  filter:blur(30px);animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(4%,-3%,0) scale(1.08)}}
+h1,h2,h3,.disp{font-family:'Unbounded',sans-serif;letter-spacing:-.02em}
+button,input{font:inherit;color:inherit;border:0;background:none}
+button{cursor:pointer}
+.glass{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.brand{font-family:'Unbounded',sans-serif;font-weight:800;font-size:18px;color:var(--lime);text-shadow:0 0 18px rgba(198,255,74,.6)}
+.cartbtn{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:19px}
+.badge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--lime);color:#06150c;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px}
+
+.view{display:none}.view.on{display:block}
+.hero{text-align:center;padding:4px 0 18px}
+.logo{display:block;margin:0 auto;width:min(300px,80%);height:auto;aspect-ratio:1;border-radius:50%;-webkit-mask-image:radial-gradient(circle,#000 62%,transparent 71%);mask-image:radial-gradient(circle,#000 62%,transparent 71%);animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.hero h1{font-size:23px;font-weight:700;line-height:1.15;margin-top:2px}
+.hero p{color:var(--mute);margin:8px auto 0;max-width:32ch;line-height:1.5}
+
+.search{display:flex;align-items:center;gap:10px;border-radius:20px;padding:0 16px;height:52px;margin-bottom:22px}
+.search input{flex:1;outline:0;min-width:0}
+.search input::placeholder{color:var(--mute)}
+
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:6px 0 12px}
+.sec h2{font-size:16px;font-weight:700}
+.sec small{color:var(--mute)}
+
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px}
+.tile{position:relative;overflow:hidden;border-radius:28px;padding:16px;min-height:150px;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--edge);transition:transform .2s}
+.tile:active{transform:scale(.97)}
+.tile:first-child{grid-column:1/-1;min-height:190px}
+.tile .em{position:absolute;right:10px;top:4px;font-size:96px;filter:drop-shadow(0 14px 18px rgba(0,0,0,.4));transform:rotate(-8deg)}
+.tile:first-child .em{font-size:132px;right:16px;top:10px}
+.tile h3{font-size:19px;font-weight:700}
+.pill{display:inline-block;margin-top:8px;padding:5px 10px;border-radius:99px;background:rgba(0,0,0,.28);font-size:12px;font-weight:600;width:max-content}
+.g1{background:linear-gradient(145deg,#19e38a,#06603d)}
+.g2{background:linear-gradient(145deg,#35d8ff,#1654b0)}
+.g3{background:linear-gradient(145deg,#c6ff4a,#4f8a10);color:#06150c}
+.g3 .pill{background:rgba(255,255,255,.35)}
+
+.rail{display:flex;gap:12px;overflow-x:auto;margin:0 -16px 26px;padding:0 16px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail .card{flex:0 0 150px;scroll-snap-align:start}
+
+.back{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:99px;font-weight:600;font-size:14px;margin-bottom:14px}
+.vh{font-size:28px;font-weight:800;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{position:relative;border-radius:24px;padding:10px 10px 12px;display:flex;flex-direction:column;gap:6px}
+.thumb{height:112px;border-radius:18px;display:grid;place-items:center;font-size:54px;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.18),transparent 70%),var(--tint)}
+.card h3{font-family:'Manrope',sans-serif;font-weight:800;font-size:15px;letter-spacing:0;padding:0 4px}
+.card small{color:var(--mute);font-size:12px;padding:0 4px}
+.row{display:flex;align-items:center;justify-content:space-between;padding:4px 0 0 4px;margin-top:auto}
+.price{font-weight:800}
+.add{width:38px;height:38px;border-radius:50%;background:var(--lime);color:#06150c;font-size:22px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 18px rgba(198,255,74,.45);transition:transform .15s}
+.add:active{transform:scale(.85)}
+.fav{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.35);display:grid;place-items:center;font-size:15px}
+.t1{--tint:#0c6a46}.t2{--tint:#13538f}.t3{--tint:#5b8a1d}
+
+.panel{border-radius:24px;padding:18px;margin-bottom:12px}
+.panel h3{font-size:15px;margin-bottom:8px;color:var(--lime)}
+.panel p{color:var(--mute);line-height:1.6}
+.link{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border-radius:22px;padding:14px;margin-bottom:10px}
+.link i{font-style:normal;font-size:22px;width:46px;height:46px;border-radius:16px;background:rgba(255,255,255,.08);display:grid;place-items:center}
+.link b{display:block}.link small{color:var(--mute)}
+
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);width:min(360px,calc(100% - 24px));height:var(--nav);border-radius:99px;padding:8px;display:flex;gap:6px;z-index:5;background:rgba(10,22,16,.7)}
+.nav button{flex:1;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:13px;color:var(--mute);transition:flex .3s,background .3s,color .3s}
+.nav button b{display:none}
+.nav button.on{flex:2;background:var(--lime);color:#06150c}
+.nav button.on b{display:inline}
+.nav span{font-size:19px}
+
+.cbar{position:fixed;left:50%;transform:translate(-50%,40px);opacity:0;visibility:hidden;pointer-events:none;bottom:calc(env(safe-area-inset-bottom,0px) + var(--nav) + 24px);width:min(360px,calc(100% - 24px));height:56px;border-radius:99px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;font-weight:800;background:linear-gradient(135deg,var(--mint),var(--cyan));color:#03120a;z-index:6;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .25s,visibility .25s;box-shadow:0 10px 30px rgba(25,227,138,.4)}
+.cbar.on{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto}
+
+.bg{position:fixed;inset:0;background:rgba(2,6,4,.65);opacity:0;pointer-events:none;transition:opacity .25s;z-index:10}
+.bg.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:82vh;overflow:auto;background:#0b1812;border-radius:32px 32px 0 0;padding:22px 16px calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:11;border-top:1px solid var(--edge)}
+.sheet.on{transform:none}
+.sheet h2{font-size:22px;margin-bottom:12px}
+.line{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--edge)}
+.line .e{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:var(--tint)}
+.line .n{flex:1;font-weight:700}.line .n small{display:block;color:var(--mute);font-weight:400}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);font-size:17px}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:16px 0}
+.cta{width:100%;height:56px;border-radius:99px;background:var(--lime);color:#06150c;font-weight:800;font-size:16px;box-shadow:0 0 28px rgba(198,255,74,.4)}
+.empty{color:var(--mute);text-align:center;padding:30px 0;line-height:1.5}
+.toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);left:50%;transform:translate(-50%,-160%);padding:10px 18px;border-radius:99px;font-weight:700;font-size:14px;z-index:20;transition:transform .3s;background:rgba(10,22,16,.9)}
+.toast.on{transform:translate(-50%,0)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand" id="brand"></div>
+  <button class="cartbtn glass" id="openCart" aria-label="Panier">🛍️<span class="badge" id="badge">0</span></button>
+</header>
+
+<main>
+  <section class="view on" id="v-home">
+    <div class="hero">
+      <img class="logo" src="logo.jpg?v=1" alt="Logo Good Thx" width="640" height="640">
+      <h1 id="tag"></h1><p id="sub"></p>
+    </div>
+    <label class="search glass"><span>🔎</span><input id="q" type="search" placeholder="Rechercher un produit" autocomplete="off"></label>
+    <div id="home-body">
+      <div class="sec"><h2>Catégories</h2></div>
+      <div class="bento" id="cats"></div>
+      <div class="sec"><h2>Populaires</h2><small>Glisse pour voir</small></div>
+      <div class="rail" id="rail"></div>
+    </div>
+    <div id="results" hidden>
+      <div class="sec"><h2>Résultats</h2></div>
+      <div class="grid" id="resgrid"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-cat">
+    <button class="back glass" id="back">‹ Accueil</button>
+    <h2 class="vh disp" id="catTitle"></h2>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="view" id="v-info">
+    <h2 class="vh disp">Infos</h2>
+    <div class="panel glass"><h3>À propos</h3><p id="about"></p></div>
+    <div class="panel glass"><h3>Horaires</h3><p id="hours"></p></div>
+    <div class="panel glass"><h3>Livraison</h3><p id="delivery"></p></div>
+  </section>
+
+  <section class="view" id="v-links">
+    <h2 class="vh disp">Liens</h2>
+    <div id="links"></div>
+  </section>
+</main>
+
+<button class="cbar" id="cbar"><span id="cbarN">0 article</span><span id="cbarT">0 €</span></button>
+
+<nav class="nav glass">
+  <button data-go="home" class="on"><span>🏠</span><b>Accueil</b></button>
+  <button data-go="info"><span>ℹ️</span><b>Info</b></button>
+  <button data-go="links"><span>🔗</span><b>Liens</b></button>
+</nav>
+
+<div class="bg" id="bg"></div>
+<aside class="sheet" id="sheet" aria-label="Panier">
+  <h2 class="disp">Ton panier</h2>
+  <div id="lines"></div>
+  <div class="total"><span>Total</span><span id="total">0 €</span></div>
+  <button class="cta" id="order">Commander</button>
+</aside>
+<div class="toast glass" id="toast"></div>
+
+<script>
+/* ====== À PERSONNALISER ====== */
+const CONFIG = {
+  name: "Good Thx",
+  tagline: "Bien pour toi, bien pour la planète.",
+  sub: "Une sélection responsable, choisie à la main.",
+  about: "Boutique éco-responsable. Remplace ce texte par ta présentation.",
+  hours: "Lun–Sam : 10h–19h",
+  delivery: "Livraison en 48h. Retrait possible sur place.",
+  currency: "€",
+  contact: "secretaire_good75", // sans le @ : le compte qui reçoit les commandes
+  links: [
+    { icon:"📸", title:"Instagram", desc:"Nos nouveautés", url:"https://instagram.com/" },
+    { icon:"💬", title:"Canal Telegram", desc:"Les annonces", url:"https://t.me/" },
+    { icon:"🌐", title:"Site web", desc:"Voir le catalogue complet", url:"https://example.com" }
+  ],
+  categories: [
+    { id:"plantes", name:"Plantes", emoji:"🪴", cls:"g1", tint:"t1", items:[
+      { id:"p1", name:"Monstera", desc:"Pot 19 cm", price:24, emoji:"🪴", hot:1 },
+      { id:"p2", name:"Cactus duo", desc:"Faciles d'entretien", price:16, emoji:"🌵" },
+      { id:"p3", name:"Bonsaï", desc:"Ficus, 30 cm", price:49, emoji:"🌳", hot:1 },
+      { id:"p4", name:"Bouquet séché", desc:"Fleurs locales", price:22, emoji:"💐" }
+    ]},
+    { id:"maison", name:"Maison", emoji:"🕯️", cls:"g2", tint:"t2", items:[
+      { id:"m1", name:"Bougie soja", desc:"Parfum cèdre", price:19, emoji:"🕯️", hot:1 },
+      { id:"m2", name:"Gourde inox", desc:"750 ml", price:27, emoji:"🥤" },
+      { id:"m3", name:"Diffuseur", desc:"Brume douce", price:35, emoji:"💧" },
+      { id:"m4", name:"Plaid recyclé", desc:"Coton, 130 cm", price:59, emoji:"🛋️" }
+    ]},
+    { id:"voyage", name:"Voyage", emoji:"🎒", cls:"g3", tint:"t3", items:[
+      { id:"a1", name:"Sac à dos", desc:"22 L, étanche", price:69, emoji:"🎒", hot:1 },
+      { id:"a2", name:"Tote bag", desc:"Coton bio", price:15, emoji:"👜" },
+      { id:"a3", name:"Lunettes", desc:"Verres polarisés", price:59, emoji:"🕶️" },
+      { id:"a4", name:"Carnet", desc:"Papier recyclé", price:12, emoji:"📓" }
+    ]}
+  ]
+};
+/* ============================ */
+
+const tg = window.Telegram?.WebApp;
+if (tg){ tg.ready(); tg.expand(); tg.setHeaderColor?.('#040a07'); tg.setBackgroundColor?.('#040a07'); }
+const $ = s => document.querySelector(s);
+const money = n => n + " " + CONFIG.currency;
+const all = CONFIG.categories.flatMap(c => c.items.map(i => ({...i, tint:c.tint})));
+const cart = {}, favs = new Set();
+
+$('#brand').textContent = CONFIG.name;
+$('#tag').textContent = CONFIG.tagline;
+$('#sub').textContent = CONFIG.sub;
+$('#about').textContent = CONFIG.about;
+$('#hours').textContent = CONFIG.hours;
+$('#delivery').textContent = CONFIG.delivery;
+document.title = CONFIG.name;
+
+const cardHTML = i => `<div class="card glass"><div class="thumb" style="--tint:var(--${i.tint})">${i.emoji}</div>
+  <button class="fav" data-fav="${i.id}" aria-label="Favori">${favs.has(i.id)?'💚':'🤍'}</button>
+  <h3>${i.name}</h3><small>${i.desc}</small>
+  <div class="row"><span class="price">${money(i.price)}</span><button class="add" data-add="${i.id}" aria-label="Ajouter ${i.name}">+</button></div></div>`;
+
+$('#cats').innerHTML = CONFIG.categories.map(c =>
+  `<button class="tile ${c.cls}" data-cat="${c.id}"><div class="em">${c.emoji}</div><h3 class="disp">${c.name}</h3><span class="pill">${c.items.length} articles</span></button>`).join('');
+$('#links').innerHTML = CONFIG.links.map(l =>
+  `<button class="link glass" data-url="${l.url}"><i>${l.icon}</i><div><b>${l.title}</b><small>${l.desc}</small></div></button>`).join('');
+function renderRail(){ $('#rail').innerHTML = all.filter(i => i.hot).map(cardHTML).join(''); }
+
+/* tints as vars */
+document.documentElement.style.setProperty('--t1','#0c6a46');
+document.documentElement.style.setProperty('--t2','#13538f');
+document.documentElement.style.setProperty('--t3','#5b8a1d');
+
+function show(id){
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + id));
+  window.scrollTo(0,0);
+  if (tg) id === 'cat' ? tg.BackButton.show() : tg.BackButton.hide();
+}
+function nav(go){
+  document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('on', b.dataset.go === go));
+  show(go);
+}
+function openCat(id){
+  const c = CONFIG.categories.find(x => x.id === id);
+  $('#catTitle').textContent = c.name;
+  $('#grid').innerHTML = c.items.map(i => cardHTML({...i, tint:c.tint})).join('');
+  show('cat');
+}
+const count = () => Object.values(cart).reduce((a,l) => a + l.qty, 0);
+const sum = () => Object.values(cart).reduce((a,l) => a + l.qty * l.item.price, 0);
+
+function render(){
+  const n = count();
+  $('#badge').style.display = n ? 'grid' : 'none';
+  $('#badge').textContent = n;
+  $('#cbar').classList.toggle('on', n > 0);
+  $('#cbarN').textContent = n + (n > 1 ? ' articles' : ' article') + ' · Voir le panier';
+  $('#cbarT').textContent = money(sum());
+  const lines = Object.values(cart);
+  $('#lines').innerHTML = lines.length ? lines.map(l =>
+    `<div class="line"><div class="e" style="--tint:var(--${l.item.tint})">${l.item.emoji}</div><div class="n">${l.item.name}<small>${money(l.item.price)}</small></div>
+     <div class="qty"><button data-dec="${l.item.id}">−</button><b>${l.qty}</b><button data-inc="${l.item.id}">+</button></div></div>`).join('')
+    : '<p class="empty">Ton panier est vide.<br>Ajoute un article depuis une catégorie.</p>';
+  $('#total').textContent = money(sum());
+  $('#order').style.display = lines.length ? 'block' : 'none';
+}
+let tt;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1400); }
+function change(id, d){
+  const item = all.find(i => i.id === id);
+  const l = cart[id] || (cart[id] = { item, qty:0 });
+  l.qty += d;
+  if (l.qty <= 0) delete cart[id];
+  else if (d > 0) toast(item.name + ' ajouté');
+  tg?.HapticFeedback?.impactOccurred('light');
+  render();
+}
+const sheet = o => { $('#sheet').classList.toggle('on', o); $('#bg').classList.toggle('on', o); };
+
+function search(v){
+  v = v.trim().toLowerCase();
+  $('#home-body').hidden = !!v; $('#results').hidden = !v;
+  if (v){
+    const r = all.filter(i => (i.name + ' ' + i.desc).toLowerCase().includes(v));
+    $('#resgrid').innerHTML = r.length ? r.map(cardHTML).join('') : '<p class="empty" style="grid-column:1/-1">Aucun produit trouvé.</p>';
+  }
+}
+$('#q').addEventListener('input', e => search(e.target.value));
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.go) nav(t.dataset.go);
+  else if (t.dataset.cat) openCat(t.dataset.cat);
+  else if (t.dataset.add) change(t.dataset.add, 1);
+  else if (t.dataset.inc) change(t.dataset.inc, 1);
+  else if (t.dataset.dec) change(t.dataset.dec, -1);
+  else if (t.dataset.fav){ const id = t.dataset.fav; favs.has(id) ? favs.delete(id) : favs.add(id); document.querySelectorAll(`[data-fav="${id}"]`).forEach(b => b.textContent = favs.has(id) ? '💚' : '🤍'); tg?.HapticFeedback?.selectionChanged(); }
+  else if (t.dataset.url) tg ? (t.dataset.url.includes('t.me') ? tg.openTelegramLink(t.dataset.url) : tg.openLink(t.dataset.url)) : window.open(t.dataset.url,'_blank');
+  else if (t.id === 'back') show('home');
+  else if (t.id === 'openCart' || t.id === 'cbar') sheet(true);
+  else if (t.id === 'order'){
+    const lines = Object.values(cart);
+    if (!lines.length) return;
+    const msg = "Bonjour, je souhaite commander :\n" +
+      lines.map(l => "• " + l.qty + " × " + l.item.name + " (" + money(l.item.price * l.qty) + ")").join("\n") +
+      "\n\nTotal : " + money(sum());
+    const url = "https://t.me/" + CONFIG.contact + "?text=" + encodeURIComponent(msg);
+    if (tg) tg.openTelegramLink(url); else window.open(url, '_blank');
+  }
+});
+$('#bg').addEventListener('click', () => sheet(false));
+tg?.BackButton.onClick(() => show('home'));
+renderRail(); render();
+</script>
+</body>
+</html>
