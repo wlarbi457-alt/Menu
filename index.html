@@ -111,6 +111,13 @@ button{cursor:pointer}
 .toast.on{transform:translate(-50%,0)}
 button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.thumb{position:relative;overflow:hidden}
+.thumb img,.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .bgm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.tile:has(.bgm)::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.05) 65%);z-index:1}
+.tile h3,.tile .pill{position:relative;z-index:2}
+.fav{z-index:3}
 </style>
 </head>
 <body>
@@ -191,24 +198,26 @@ const CONFIG = {
     { icon:"💬", title:"Canal Telegram", desc:"Les annonces", url:"https://t.me/" },
     { icon:"🌐", title:"Site web", desc:"Voir le catalogue complet", url:"https://example.com" }
   ],
+  // Photos : images/categories/ID.jpg et images/produits/ID.jpg
+  // Vidéo d'un produit (optionnel) : ajoute  video:"videos/ID.mp4"  dans le produit
   categories: [
-    { id:"plantes", name:"Plantes", emoji:"🪴", cls:"g1", tint:"t1", items:[
-      { id:"p1", name:"Monstera", desc:"Pot 19 cm", price:24, emoji:"🪴", hot:1 },
-      { id:"p2", name:"Cactus duo", desc:"Faciles d'entretien", price:16, emoji:"🌵" },
-      { id:"p3", name:"Bonsaï", desc:"Ficus, 30 cm", price:49, emoji:"🌳", hot:1 },
-      { id:"p4", name:"Bouquet séché", desc:"Fleurs locales", price:22, emoji:"💐" }
+    { id:"plantes", image:"images/categories/plantes.jpg", name:"Plantes", emoji:"🪴", cls:"g1", tint:"t1", items:[
+      { id:"p1", image:"images/produits/p1.jpg", name:"Monstera", desc:"Pot 19 cm", price:24, emoji:"🪴", hot:1 },
+      { id:"p2", image:"images/produits/p2.jpg", name:"Cactus duo", desc:"Faciles d'entretien", price:16, emoji:"🌵" },
+      { id:"p3", image:"images/produits/p3.jpg", name:"Bonsaï", desc:"Ficus, 30 cm", price:49, emoji:"🌳", hot:1 },
+      { id:"p4", image:"images/produits/p4.jpg", name:"Bouquet séché", desc:"Fleurs locales", price:22, emoji:"💐" }
     ]},
-    { id:"maison", name:"Maison", emoji:"🕯️", cls:"g2", tint:"t2", items:[
-      { id:"m1", name:"Bougie soja", desc:"Parfum cèdre", price:19, emoji:"🕯️", hot:1 },
-      { id:"m2", name:"Gourde inox", desc:"750 ml", price:27, emoji:"🥤" },
-      { id:"m3", name:"Diffuseur", desc:"Brume douce", price:35, emoji:"💧" },
-      { id:"m4", name:"Plaid recyclé", desc:"Coton, 130 cm", price:59, emoji:"🛋️" }
+    { id:"maison", image:"images/categories/maison.jpg", name:"Maison", emoji:"🕯️", cls:"g2", tint:"t2", items:[
+      { id:"m1", image:"images/produits/m1.jpg", name:"Bougie soja", desc:"Parfum cèdre", price:19, emoji:"🕯️", hot:1 },
+      { id:"m2", image:"images/produits/m2.jpg", name:"Gourde inox", desc:"750 ml", price:27, emoji:"🥤" },
+      { id:"m3", image:"images/produits/m3.jpg", name:"Diffuseur", desc:"Brume douce", price:35, emoji:"💧" },
+      { id:"m4", image:"images/produits/m4.jpg", name:"Plaid recyclé", desc:"Coton, 130 cm", price:59, emoji:"🛋️" }
     ]},
-    { id:"voyage", name:"Voyage", emoji:"🎒", cls:"g3", tint:"t3", items:[
-      { id:"a1", name:"Sac à dos", desc:"22 L, étanche", price:69, emoji:"🎒", hot:1 },
-      { id:"a2", name:"Tote bag", desc:"Coton bio", price:15, emoji:"👜" },
-      { id:"a3", name:"Lunettes", desc:"Verres polarisés", price:59, emoji:"🕶️" },
-      { id:"a4", name:"Carnet", desc:"Papier recyclé", price:12, emoji:"📓" }
+    { id:"voyage", image:"images/categories/voyage.jpg", name:"Voyage", emoji:"🎒", cls:"g3", tint:"t3", items:[
+      { id:"a1", image:"images/produits/a1.jpg", name:"Sac à dos", desc:"22 L, étanche", price:69, emoji:"🎒", hot:1 },
+      { id:"a2", image:"images/produits/a2.jpg", name:"Tote bag", desc:"Coton bio", price:15, emoji:"👜" },
+      { id:"a3", image:"images/produits/a3.jpg", name:"Lunettes", desc:"Verres polarisés", price:59, emoji:"🕶️" },
+      { id:"a4", image:"images/produits/a4.jpg", name:"Carnet", desc:"Papier recyclé", price:12, emoji:"📓" }
     ]}
   ]
 };
@@ -229,13 +238,16 @@ $('#hours').textContent = CONFIG.hours;
 $('#delivery').textContent = CONFIG.delivery;
 document.title = CONFIG.name;
 
-const cardHTML = i => `<div class="card glass"><div class="thumb" style="--tint:var(--${i.tint})">${i.emoji}</div>
+const mediaHTML = i => i.video
+  ? `<video src="${i.video}" autoplay muted loop playsinline preload="metadata" onerror="this.remove()"></video>`
+  : (i.image ? `<img src="${i.image}" alt="${i.name}" loading="lazy" onerror="this.remove()">` : '');
+const cardHTML = i => `<div class="card glass"><div class="thumb" style="--tint:var(--${i.tint})">${i.emoji}${mediaHTML(i)}</div>
   <button class="fav" data-fav="${i.id}" aria-label="Favori">${favs.has(i.id)?'💚':'🤍'}</button>
   <h3>${i.name}</h3><small>${i.desc}</small>
   <div class="row"><span class="price">${money(i.price)}</span><button class="add" data-add="${i.id}" aria-label="Ajouter ${i.name}">+</button></div></div>`;
 
 $('#cats').innerHTML = CONFIG.categories.map(c =>
-  `<button class="tile ${c.cls}" data-cat="${c.id}"><div class="em">${c.emoji}</div><h3 class="disp">${c.name}</h3><span class="pill">${c.items.length} articles</span></button>`).join('');
+  `<button class="tile ${c.cls}" data-cat="${c.id}"><div class="em">${c.emoji}</div>${c.image ? `<img class="bgm" src="${c.image}" alt="" onerror="this.remove()">` : ''}<h3 class="disp">${c.name}</h3><span class="pill">${c.items.length} articles</span></button>`).join('');
 $('#links').innerHTML = CONFIG.links.map(l =>
   `<button class="link glass" data-url="${l.url}"><i>${l.icon}</i><div><b>${l.title}</b><small>${l.desc}</small></div></button>`).join('');
 function renderRail(){ $('#rail').innerHTML = all.filter(i => i.hot).map(cardHTML).join(''); }
@@ -315,9 +327,11 @@ document.addEventListener('click', e => {
   else if (t.id === 'order'){
     const lines = Object.values(cart);
     if (!lines.length) return;
-    const msg = "Bonjour, je souhaite commander :\n" +
+    const msg = "Hey Salut 👋 , voici la commande que j’aimerai passer s’il vous plaît 🙏🏻\n\n" +
+      "Les produits suivants :\n\n" +
       lines.map(l => "• " + l.qty + " × " + l.item.name + " (" + money(l.item.price * l.qty) + ")").join("\n") +
-      "\n\nTotal : " + money(sum());
+      "\n\nTotal : " + money(sum()) +
+      "\n\nNuméro téléphone : \nAdresse : ";
     const url = "https://t.me/" + CONFIG.contact + "?text=" + encodeURIComponent(msg);
     if (tg) tg.openTelegramLink(url); else window.open(url, '_blank');
   }
