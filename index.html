@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
+
+/* ===== BASE (couleurs, fond, polices, verre) ===== */
 :root{
   --bg:#040a07; --ink:#eafff3; --mute:#85a898;
   --lime:#c6ff4a; --mint:#19e38a; --cyan:#35d8ff;
@@ -25,44 +27,49 @@ h1,h2,h3,.disp{font-family:'Unbounded',sans-serif;letter-spacing:-.02em}
 button,input{font:inherit;color:inherit;border:0;background:none}
 button{cursor:pointer}
 .glass{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.view{display:none}.view.on{display:block}
+button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html{background:var(--bg)}
+body{background:transparent!important}
+#galaxy{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.9}
 
+/* ===== EN-TÊTE (nom + panier) ===== */
 .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 .brand{font-family:'Unbounded',sans-serif;font-weight:800;font-size:18px;color:var(--lime);text-shadow:0 0 18px rgba(198,255,74,.6)}
 .cartbtn{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:19px}
 .badge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--lime);color:#06150c;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px}
 
-.view{display:none}.view.on{display:block}
+/* ===== ACCUEIL (logo, recherche, catégories) ===== */
 .hero{text-align:center;padding:4px 0 18px}
 .logo{display:block;margin:0 auto;width:min(300px,80%);height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 0 24px rgba(25,227,138,.45));animation:float 7s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-8px)}}
 .hero h1{font-size:23px;font-weight:700;line-height:1.15;margin-top:2px}
 .hero p{color:var(--mute);margin:8px auto 0;max-width:32ch;line-height:1.5}
-
 .search{display:flex;align-items:center;gap:10px;border-radius:20px;padding:0 16px;height:52px;margin-bottom:22px}
 .search input{flex:1;outline:0;min-width:0}
 .search input::placeholder{color:var(--mute)}
-
 .sec{display:flex;align-items:baseline;justify-content:space-between;margin:6px 0 12px}
 .sec h2{font-size:16px;font-weight:700}
 .sec small{color:var(--mute)}
-
 .bento{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px}
-.tile{position:relative;overflow:hidden;border-radius:28px;padding:16px;min-height:150px;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--edge);transition:transform .2s}
+.tile{position:relative;overflow:hidden;border-radius:28px;padding:16px;min-height:190px;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--edge);transition:transform .2s}
 .tile:active{transform:scale(.97)}
-.tile:first-child{grid-column:1/-1;min-height:190px}
-.tile .em{position:absolute;right:10px;top:4px;font-size:96px;filter:drop-shadow(0 14px 18px rgba(0,0,0,.4));transform:rotate(-8deg)}
-.tile:first-child .em{font-size:132px;right:16px;top:10px}
+.tile .em{position:absolute;right:10px;top:8px;font-size:104px;filter:drop-shadow(0 14px 18px rgba(0,0,0,.4));transform:rotate(-8deg)}
 .tile h3{font-size:19px;font-weight:700}
 .pill{display:inline-block;margin-top:8px;padding:5px 10px;border-radius:99px;background:rgba(0,0,0,.28);font-size:12px;font-weight:600;width:max-content}
 .g1{background:linear-gradient(145deg,#19e38a,#06603d)}
 .g2{background:linear-gradient(145deg,#35d8ff,#1654b0)}
 .g3{background:linear-gradient(145deg,#c6ff4a,#4f8a10);color:#06150c}
 .g3 .pill{background:rgba(255,255,255,.35)}
+.tile .bgm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.tile:has(.bgm)::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.05) 65%);z-index:1}
+.tile h3,.tile .pill{position:relative;z-index:2}
+.g4{background:linear-gradient(145deg,#ff7ac6,#7a2a9e)}
+.g5{background:linear-gradient(145deg,#ff9a3d,#a64a12)}
+.g6{background:linear-gradient(145deg,#8c7bff,#3a2a9e)}
 
-.rail{display:flex;gap:12px;overflow-x:auto;margin:0 -16px 26px;padding:0 16px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
-.rail::-webkit-scrollbar{display:none}
-.rail .card{flex:0 0 150px;scroll-snap-align:start}
-
+/* ===== PAGE CATÉGORIE (cartes produit) ===== */
 .back{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:99px;font-weight:600;font-size:14px;margin-bottom:14px}
 .vh{font-size:28px;font-weight:800;margin-bottom:16px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -76,24 +83,33 @@ button{cursor:pointer}
 .add:active{transform:scale(.85)}
 .fav{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.35);display:grid;place-items:center;font-size:15px}
 .t1{--tint:#0c6a46}.t2{--tint:#13538f}.t3{--tint:#5b8a1d}
+.thumb{position:relative;overflow:hidden}
+.thumb img,.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fav{z-index:3}
+.card{cursor:pointer}
+.add.more{font-size:24px;line-height:1;padding-bottom:2px}
 
+/* ===== INFO ===== */
 .panel{border-radius:24px;padding:18px;margin-bottom:12px}
 .panel h3{font-size:15px;margin-bottom:8px;color:var(--lime)}
-.panel p{color:var(--mute);line-height:1.6}
+.panel p{color:var(--mute);line-height:1.6;white-space:pre-line}
+
+/* ===== LIENS ===== */
 .link{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border-radius:22px;padding:14px;margin-bottom:10px}
 .link i{font-style:normal;font-size:22px;width:46px;height:46px;border-radius:16px;background:rgba(255,255,255,.08);display:grid;place-items:center}
 .link b{display:block}.link small{color:var(--mute)}
 
+/* ===== BARRE DU BAS (navigation + barre panier) ===== */
 .nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);width:min(360px,calc(100% - 24px));height:var(--nav);border-radius:99px;padding:8px;display:flex;gap:6px;z-index:5;background:rgba(10,22,16,.7)}
 .nav button{flex:1;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:13px;color:var(--mute);transition:flex .3s,background .3s,color .3s}
 .nav button b{display:none}
 .nav button.on{flex:2;background:var(--lime);color:#06150c}
 .nav button.on b{display:inline}
 .nav span{font-size:19px}
-
 .cbar{position:fixed;left:50%;transform:translate(-50%,40px);opacity:0;visibility:hidden;pointer-events:none;bottom:calc(env(safe-area-inset-bottom,0px) + var(--nav) + 24px);width:min(360px,calc(100% - 24px));height:56px;border-radius:99px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;font-weight:800;background:linear-gradient(135deg,var(--mint),var(--cyan));color:#03120a;z-index:6;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .25s,visibility .25s;box-shadow:0 10px 30px rgba(25,227,138,.4)}
 .cbar.on{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto}
 
+/* ===== PANIER ===== */
 .bg{position:fixed;inset:0;background:rgba(2,6,4,.65);opacity:0;pointer-events:none;transition:opacity .25s;z-index:10}
 .bg.on{opacity:1;pointer-events:auto}
 .sheet{position:fixed;left:0;right:0;bottom:0;max-height:82vh;overflow:auto;background:#0b1812;border-radius:32px 32px 0 0;padding:22px 16px calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:11;border-top:1px solid var(--edge)}
@@ -109,22 +125,41 @@ button{cursor:pointer}
 .empty{color:var(--mute);text-align:center;padding:30px 0;line-height:1.5}
 .toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);left:50%;transform:translate(-50%,-160%);padding:10px 18px;border-radius:99px;font-weight:700;font-size:14px;z-index:20;transition:transform .3s;background:rgba(10,22,16,.9)}
 .toast.on{transform:translate(-50%,0)}
-button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-.thumb{position:relative;overflow:hidden}
-.thumb img,.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tile .bgm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.tile:has(.bgm)::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.05) 65%);z-index:1}
-.tile h3,.tile .pill{position:relative;z-index:2}
-.fav{z-index:3}
 .ghost{width:100%;height:52px;margin-top:10px;border-radius:99px;border:1px solid var(--edge);background:rgba(255,255,255,.06);font-weight:700;font-size:15px;color:var(--ink)}
-html{background:var(--bg)}
-body{background:transparent!important}
-#galaxy{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.9}
+
+/* ===== FICHE PRODUIT (vidéo, strains, prix) ===== */
+.dsheet{position:fixed;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:#0b1812;border-radius:32px 32px 0 0;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:13;border-top:1px solid var(--edge)}
+.dsheet.on{transform:none}
+#dbg{z-index:12}
+.dmedia{position:relative;aspect-ratio:4/3;display:grid;place-items:center;font-size:96px;overflow:hidden;border-radius:32px 32px 0 0;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.18),transparent 70%),var(--tint)}
+.dmedia video,.dmedia img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.dclose{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.55);font-size:17px;z-index:3;display:grid;place-items:center}
+.dbody{padding:20px 16px 8px}
+.dbody h2{font-size:24px;margin-bottom:10px}
+.dbody p{color:var(--mute);line-height:1.65;margin-bottom:20px;white-space:pre-line}
+.pgrid{display:grid;gap:10px;align-items:center}
+.ph{text-align:center;font-size:24px;line-height:1.1}
+.ph small{display:block;font-family:'Manrope',sans-serif;font-size:11px;font-weight:700;color:var(--mute);margin-top:2px}
+.pl{font-weight:700}
+.pc{width:100%;height:48px;border-radius:16px;border:1px solid var(--edge);background:rgba(255,255,255,.06);font-weight:800;font-size:16px;transition:background .2s,transform .15s}
+.pc:active{transform:scale(.96)}
+.pc.sel{background:var(--lime);color:#06150c;border-color:var(--lime);box-shadow:0 0 20px rgba(198,255,74,.4)}
+.pc.lock{opacity:.28;text-decoration:line-through}
+.pc.none{display:grid;place-items:center;color:var(--mute);opacity:.5}
+.single{font-size:26px;font-weight:800}
+.dbar{position:sticky;bottom:0;padding:14px 16px calc(env(safe-area-inset-bottom,0px) + 16px);background:linear-gradient(to top,#0b1812 70%,rgba(11,24,18,0))}
+.cta:disabled{opacity:.45;box-shadow:none}
+.hint{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:16px;margin-bottom:18px;background:rgba(198,255,74,.10);border:1px dashed rgba(198,255,74,.45);color:var(--ink);font-size:13px;font-weight:600;line-height:1.45}
+.hint span{font-size:18px;line-height:1.1}
+.ftitle{font-weight:800;font-size:14px;margin-bottom:10px}
+.flv{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.fc{padding:10px 16px;border-radius:99px;border:1px solid var(--edge);background:rgba(255,255,255,.06);font-weight:700;font-size:14px;transition:background .2s,transform .15s}
+.fc:active{transform:scale(.95)}
+.fc.sel{background:var(--lime);color:#06150c;border-color:var(--lime);box-shadow:0 0 18px rgba(198,255,74,.4)}
 </style>
 </head>
 <body>
+<!-- ======== EN-TÊTE (nom + panier) ======== -->
 <canvas id="galaxy" aria-hidden="true"></canvas>
 
 <header class="top">
@@ -133,6 +168,8 @@ body{background:transparent!important}
 </header>
 
 <main>
+
+  <!-- ======== ACCUEIL ======== -->
   <section class="view on" id="v-home">
     <div class="hero">
       <img class="logo" src="logo.png?v=1" alt="Logo Good Thx" width="640" height="640">
@@ -142,8 +179,6 @@ body{background:transparent!important}
     <div id="home-body">
       <div class="sec"><h2>Catégories</h2></div>
       <div class="bento" id="cats"></div>
-      <div class="sec"><h2>Populaires</h2><small>Glisse pour voir</small></div>
-      <div class="rail" id="rail"></div>
     </div>
     <div id="results" hidden>
       <div class="sec"><h2>Résultats</h2></div>
@@ -151,25 +186,30 @@ body{background:transparent!important}
     </div>
   </section>
 
+  <!-- ======== PAGE CATÉGORIE ======== -->
   <section class="view" id="v-cat">
     <button class="back glass" id="back">‹ Accueil</button>
     <h2 class="vh disp" id="catTitle"></h2>
     <div class="grid" id="grid"></div>
   </section>
 
+  <!-- ======== INFO ======== -->
   <section class="view" id="v-info">
     <h2 class="vh disp">Infos</h2>
     <div class="panel glass"><h3>À propos</h3><p id="about"></p></div>
+    <div class="panel glass"><h3>Paiements 💶</h3><p id="payment"></p></div>
     <div class="panel glass"><h3>Horaires</h3><p id="hours"></p></div>
-    <div class="panel glass"><h3>Livraison</h3><p id="delivery"></p></div>
+    <div class="panel glass"><h3>Vérification ✅</h3><p id="verif"></p></div>
   </section>
 
+  <!-- ======== LIENS ======== -->
   <section class="view" id="v-links">
     <h2 class="vh disp">Liens</h2>
     <div id="links"></div>
   </section>
 </main>
 
+<!-- ======== BARRE PANIER + NAVIGATION DU BAS ======== -->
 <button class="cbar" id="cbar"><span id="cbarN">0 article</span><span id="cbarT">0 €</span></button>
 
 <nav class="nav glass">
@@ -178,6 +218,7 @@ body{background:transparent!important}
   <button data-go="links"><span>🔗</span><b>Liens</b></button>
 </nav>
 
+<!-- ======== PANIER ======== -->
 <div class="bg" id="bg"></div>
 <aside class="sheet" id="sheet" aria-label="Panier">
   <h2 class="disp">Ton panier</h2>
@@ -186,48 +227,169 @@ body{background:transparent!important}
   <button class="cta" id="order">Commander</button>
   <button class="ghost" id="keep">Poursuivre mes achats</button>
 </aside>
+<!-- ======== FICHE PRODUIT ======== -->
+<div class="bg" id="dbg"></div>
+<aside class="dsheet" id="dsheet" aria-label="Détail du produit"><div id="dcontent"></div></aside>
 <div class="toast glass" id="toast"></div>
 
 <script>
-/* ====== À PERSONNALISER ====== */
+/* =========================================================
+   GUIDE RAPIDE  (le fichier est rangé en blocs numérotés)
+   1. RÉGLAGES GÉNÉRAUX   : nom, slogan, devise, contact Telegram
+   2. ACCUEIL (données)   : catégories et produits
+   3. INFO (données)      : à propos, paiements, horaires, vérification
+   4. LIENS (données)     : boutons de la page Liens
+   5 à 11 : le code qui fait fonctionner le site (pas besoin d'y toucher)
+
+   Photos : cate/ID.jpg (catégories)  et  images/produits/ID.jpg (produits)
+   Fiche produit (optionnel) : info:"description", video:"videos/ID.mp4",
+   prices:[ { label:"1 article", delivery:10, meetup:5 }, { label:"3 articles", delivery:25, meetup:20 } ]
+   Strains disponibles (optionnel) : flavors:["Strain 1","Strain 2"]
+   ========================================================= */
+
+
+/* #########################################################
+   1. RÉGLAGES GÉNÉRAUX
+   ######################################################### */
 const CONFIG = {
   name: "Good Thx",
   tagline: "Bien pour toi, bien pour la planète.",
   sub: "Une sélection responsable, choisie à la main.",
-  about: "Boutique éco-responsable. Remplace ce texte par ta présentation.",
-  hours: "Lun–Sam : 10h–19h",
-  delivery: "Livraison en 48h. Retrait possible sur place.",
   currency: "€",
-  contact: "secretaire_good75", // sans le @ : le compte qui reçoit les commandes
-  links: [
+  contact: "secretaire_good75",
+  modes: { delivery:{ icon:"🚚", name:"Livraison" }, meetup:{ icon:"📍", name:"Meet up" } }, // colonnes des prix
+};
+
+
+/* #########################################################
+   2. ACCUEIL (données) : catégories et produits
+   Pour modifier un produit : change sa ligne. Pour en ajouter : copie une ligne.
+   ######################################################### */
+/* ----- CATÉGORIE : PLANTES ----- */
+const CAT_PLANTES = {
+  id:"plantes", name:"Plantes", emoji:"🪴", cls:"g1", tint:"t1",
+  image:"cate/plantes.jpg",
+  items:[
+    { id:"p1", flavors:["Strain 1","Strain 2","Strain 3"], name:"Monstera", desc:"Pot 19 cm", price:24, emoji:"🪴", image:"images/produits/p1.jpg",
+      info:"Plante d'intérieur facile d'entretien. Un arrosage par semaine, lumière douce.",
+      prices:[ { label:"1 plante", delivery:24, meetup:20 }, { label:"3 plantes", delivery:65, meetup:55 } ] },
+    { id:"p2", flavors:["Strain 1","Strain 2","Strain 3"], name:"Cactus duo", desc:"Faciles d'entretien", price:16, emoji:"🌵", image:"images/produits/p2.jpg" },
+    { id:"p3", flavors:["Strain 1","Strain 2","Strain 3"], name:"Bonsaï", desc:"Ficus, 30 cm", price:49, emoji:"🌳", image:"images/produits/p3.jpg" },
+    { id:"p4", flavors:["Strain 1","Strain 2","Strain 3"], name:"Bouquet séché", desc:"Fleurs locales", price:22, emoji:"💐", image:"images/produits/p4.jpg" }
+  ]
+};
+
+/* ----- CATÉGORIE : MAISON ----- */
+const CAT_MAISON = {
+  id:"maison", name:"Maison", emoji:"🕯️", cls:"g2", tint:"t2",
+  image:"cate/maison.jpg",
+  items:[
+    { id:"m1", name:"Bougie soja", desc:"Parfum cèdre", price:19, emoji:"🕯️", image:"images/produits/m1.jpg",
+      info:"Bougie en cire de soja, parfum cèdre. Environ 40 h de combustion.",
+      flavors:["Cèdre","Vanille","Figue"],
+      prices:[ { label:"1 bougie", delivery:19, meetup:15 }, { label:"2 bougies", delivery:35, meetup:28 } ] },
+    { id:"m2", flavors:["Strain 1","Strain 2","Strain 3"], name:"Gourde inox", desc:"750 ml", price:27, emoji:"🥤", image:"images/produits/m2.jpg" },
+    { id:"m3", flavors:["Strain 1","Strain 2","Strain 3"], name:"Diffuseur", desc:"Brume douce", price:35, emoji:"💧", image:"images/produits/m3.jpg" },
+    { id:"m4", flavors:["Strain 1","Strain 2","Strain 3"], name:"Plaid recyclé", desc:"Coton, 130 cm", price:59, emoji:"🛋️", image:"images/produits/m4.jpg" }
+  ]
+};
+
+/* ----- CATÉGORIE : VOYAGE ----- */
+const CAT_VOYAGE = {
+  id:"voyage", name:"Voyage", emoji:"🎒", cls:"g3", tint:"t3",
+  image:"cate/voyage.jpg",
+  items:[
+    { id:"a1", flavors:["Strain 1","Strain 2","Strain 3"], name:"Sac à dos", desc:"22 L, étanche", price:69, emoji:"🎒", image:"images/produits/a1.jpg" },
+    { id:"a2", flavors:["Strain 1","Strain 2","Strain 3"], name:"Tote bag", desc:"Coton bio", price:15, emoji:"👜", image:"images/produits/a2.jpg" },
+    { id:"a3", flavors:["Strain 1","Strain 2","Strain 3"], name:"Lunettes", desc:"Verres polarisés", price:59, emoji:"🕶️", image:"images/produits/a3.jpg" },
+    { id:"a4", flavors:["Strain 1","Strain 2","Strain 3"], name:"Carnet", desc:"Papier recyclé", price:12, emoji:"📓", image:"images/produits/a4.jpg",
+      info:"Carnet en papier recyclé, 96 pages, couverture rigide.",
+      prices:[ { label:"1 carnet", delivery:10, meetup:5 }, { label:"3 carnets", delivery:25, meetup:20 } ] }
+  ]
+};
+
+/* ----- CATÉGORIE : BEAUTÉ ----- */
+const CAT_BEAUTE = {
+  id:"beaute", name:"Beauté", emoji:"🧴", cls:"g4", tint:"t4",
+  image:"cate/beaute.jpg",
+  items:[
+    { id:"b1", flavors:["Strain 1","Strain 2","Strain 3"], name:"Savon naturel", desc:"Lavande, 100 g", price:8, emoji:"🧼", image:"images/produits/b1.jpg" },
+    { id:"b2", flavors:["Strain 1","Strain 2","Strain 3"], name:"Crème mains", desc:"Karité bio", price:14, emoji:"🧴", image:"images/produits/b2.jpg" },
+    { id:"b3", flavors:["Strain 1","Strain 2","Strain 3"], name:"Brosse bambou", desc:"Poils souples", price:6, emoji:"🪥", image:"images/produits/b3.jpg" },
+    { id:"b4", flavors:["Strain 1","Strain 2","Strain 3"], name:"Baume lèvres", desc:"Miel et cire", price:7, emoji:"💄", image:"images/produits/b4.jpg" }
+  ]
+};
+
+/* ----- CATÉGORIE : CUISINE ----- */
+const CAT_CUISINE = {
+  id:"cuisine", name:"Cuisine", emoji:"🍵", cls:"g5", tint:"t5",
+  image:"cate/cuisine.jpg",
+  items:[
+    { id:"k1", flavors:["Strain 1","Strain 2","Strain 3"], name:"Thé vert bio", desc:"Boîte de 50 g", price:12, emoji:"🍵", image:"images/produits/k1.jpg" },
+    { id:"k2", flavors:["Strain 1","Strain 2","Strain 3"], name:"Miel local", desc:"Pot de 250 g", price:11, emoji:"🍯", image:"images/produits/k2.jpg" },
+    { id:"k3", flavors:["Strain 1","Strain 2","Strain 3"], name:"Bocaux en verre", desc:"Lot de 3", price:18, emoji:"🫙", image:"images/produits/k3.jpg" },
+    { id:"k4", flavors:["Strain 1","Strain 2","Strain 3"], name:"Planche en bois", desc:"Hêtre, 35 cm", price:29, emoji:"🪵", image:"images/produits/k4.jpg" }
+  ]
+};
+
+/* ----- CATÉGORIE : BIEN-ÊTRE ----- */
+const CAT_BIENETRE = {
+  id:"bienetre", name:"Bien-être", emoji:"🧘", cls:"g6", tint:"t6",
+  image:"cate/bienetre.jpg",
+  items:[
+    { id:"w1", flavors:["Strain 1","Strain 2","Strain 3"], name:"Tapis de yoga", desc:"Liège, 4 mm", price:39, emoji:"🧘", image:"images/produits/w1.jpg" },
+    { id:"w2", flavors:["Strain 1","Strain 2","Strain 3"], name:"Huile essentielle", desc:"Fleur d'oranger", price:15, emoji:"🌸", image:"images/produits/w2.jpg" },
+    { id:"w3", flavors:["Strain 1","Strain 2","Strain 3"], name:"Infusion du soir", desc:"Tilleul, verveine", price:9, emoji:"🌙", image:"images/produits/w3.jpg" },
+    { id:"w4", flavors:["Strain 1","Strain 2","Strain 3"], name:"Bougie massage", desc:"Huile tiède", price:21, emoji:"🕯️", image:"images/produits/w4.jpg" }
+  ]
+};
+
+
+/* Ordre d'affichage des catégories sur l'accueil (retire une ligne pour masquer une catégorie) */
+CONFIG.categories = [
+    CAT_PLANTES,
+    CAT_MAISON,
+    CAT_VOYAGE,
+    CAT_BEAUTE,
+    CAT_CUISINE,
+    CAT_BIENETRE
+  ];
+
+
+/* #########################################################
+   3. INFO (données) : textes de la page Info
+   ######################################################### */
+const INFO = {
+  about:   "Boutique éco-responsable. Remplace ce texte par ta présentation.",
+  payment: "Nous acceptons uniquement les paiements en espèces 💶, remis en main propre 🤝 à la réception de votre commande ‼️\n\nPS : nous ne demandons jamais de paiement avant la livraison, ni par un autre moyen que les espèces.",
+  hours:   "Livraison 🚚 : 12H00 à 00H00 - 7/7J\nMeet-UP 📍 : 12H00 à 00H00 - 7/7J",
+  verif:   "Pour tous les nouveaux clients, une vérification est demandée 🔎\n\n🎥 Une vidéo de vous, où vous dites la date du jour à voix haute.\n🪪 Une photo recto verso d’une pièce d’identité qui prouve votre identité.\n\nPS : 🔒 vos données personnelles ne sont pas conservées. Elles sont supprimées dès que votre vérification est validée."
+};
+
+
+/* #########################################################
+   4. LIENS (données) : boutons de la page Liens
+   ######################################################### */
+const LIENS = [
     { icon:"📸", title:"Instagram", desc:"Nos nouveautés", url:"https://instagram.com/" },
     { icon:"💬", title:"Canal Telegram", desc:"Les annonces", url:"https://t.me/" },
     { icon:"🌐", title:"Site web", desc:"Voir le catalogue complet", url:"https://example.com" }
-  ],
-  // Photos : images/categories/ID.jpg et images/produits/ID.jpg
-  // Vidéo d'un produit (optionnel) : ajoute  video:"videos/ID.mp4"  dans le produit
-  categories: [
-    { id:"plantes", image:"images/categories/plantes.jpg", name:"Plantes", emoji:"🪴", cls:"g1", tint:"t1", items:[
-      { id:"p1", image:"images/produits/p1.jpg", name:"Monstera", desc:"Pot 19 cm", price:24, emoji:"🪴", hot:1 },
-      { id:"p2", image:"images/produits/p2.jpg", name:"Cactus duo", desc:"Faciles d'entretien", price:16, emoji:"🌵" },
-      { id:"p3", image:"images/produits/p3.jpg", name:"Bonsaï", desc:"Ficus, 30 cm", price:49, emoji:"🌳", hot:1 },
-      { id:"p4", image:"images/produits/p4.jpg", name:"Bouquet séché", desc:"Fleurs locales", price:22, emoji:"💐" }
-    ]},
-    { id:"maison", image:"images/categories/maison.jpg", name:"Maison", emoji:"🕯️", cls:"g2", tint:"t2", items:[
-      { id:"m1", image:"images/produits/m1.jpg", name:"Bougie soja", desc:"Parfum cèdre", price:19, emoji:"🕯️", hot:1 },
-      { id:"m2", image:"images/produits/m2.jpg", name:"Gourde inox", desc:"750 ml", price:27, emoji:"🥤" },
-      { id:"m3", image:"images/produits/m3.jpg", name:"Diffuseur", desc:"Brume douce", price:35, emoji:"💧" },
-      { id:"m4", image:"images/produits/m4.jpg", name:"Plaid recyclé", desc:"Coton, 130 cm", price:59, emoji:"🛋️" }
-    ]},
-    { id:"voyage", image:"images/categories/voyage.jpg", name:"Voyage", emoji:"🎒", cls:"g3", tint:"t3", items:[
-      { id:"a1", image:"images/produits/a1.jpg", name:"Sac à dos", desc:"22 L, étanche", price:69, emoji:"🎒", hot:1 },
-      { id:"a2", image:"images/produits/a2.jpg", name:"Tote bag", desc:"Coton bio", price:15, emoji:"👜" },
-      { id:"a3", image:"images/produits/a3.jpg", name:"Lunettes", desc:"Verres polarisés", price:59, emoji:"🕶️" },
-      { id:"a4", image:"images/produits/a4.jpg", name:"Carnet", desc:"Papier recyclé", price:12, emoji:"📓" }
-    ]}
-  ]
-};
-/* ============================ */
+  ];
+
+
+/* #########################################################
+   5. OUTILS COMMUNS
+   ######################################################### */
+/* Prix par défaut pour les produits sans "prices" (à remplacer par tes vrais prix) */
+CONFIG.categories.forEach(c => c.items.forEach(i => {
+  if (!Array.isArray(i.prices) || !i.prices.length){
+    const p = i.price;
+    i.prices = [
+      { label:"1 article",  delivery:p,                meetup:Math.max(1, p - 3) },
+      { label:"3 articles", delivery:Math.round(p*2.7), meetup:Math.round(p*2.4) }
+    ];
+  }
+}));
 
 const tg = window.Telegram?.WebApp;
 if (tg){ tg.ready(); tg.expand(); tg.setHeaderColor?.('#040a07'); tg.setBackgroundColor?.('#040a07'); }
@@ -236,32 +398,36 @@ const money = n => n + " " + CONFIG.currency;
 const all = CONFIG.categories.flatMap(c => c.items.map(i => ({...i, tint:c.tint})));
 const cart = {}, favs = new Set();
 
-$('#brand').textContent = CONFIG.name;
-$('#tag').textContent = CONFIG.tagline;
-$('#sub').textContent = CONFIG.sub;
-$('#about').textContent = CONFIG.about;
-$('#hours').textContent = CONFIG.hours;
-$('#delivery').textContent = CONFIG.delivery;
-document.title = CONFIG.name;
-
-const mediaHTML = i => i.video
-  ? `<video src="${i.video}" autoplay muted loop playsinline preload="metadata" onerror="this.remove()"></video>`
-  : (i.image ? `<img src="${i.image}" alt="${i.name}" loading="lazy" onerror="this.remove()">` : '');
-const cardHTML = i => `<div class="card glass"><div class="thumb" style="--tint:var(--${i.tint})">${i.emoji}${mediaHTML(i)}</div>
-  <button class="fav" data-fav="${i.id}" aria-label="Favori">${favs.has(i.id)?'💚':'🤍'}</button>
-  <h3>${i.name}</h3><small>${i.desc}</small>
-  <div class="row"><span class="price">${money(i.price)}</span><button class="add" data-add="${i.id}" aria-label="Ajouter ${i.name}">+</button></div></div>`;
-
-$('#cats').innerHTML = CONFIG.categories.map(c =>
-  `<button class="tile ${c.cls}" data-cat="${c.id}"><div class="em">${c.emoji}</div>${c.image ? `<img class="bgm" src="${c.image}" alt="" onerror="this.remove()">` : ''}<h3 class="disp">${c.name}</h3><span class="pill">${c.items.length} articles</span></button>`).join('');
-$('#links').innerHTML = CONFIG.links.map(l =>
-  `<button class="link glass" data-url="${l.url}"><i>${l.icon}</i><div><b>${l.title}</b><small>${l.desc}</small></div></button>`).join('');
-function renderRail(){ $('#rail').innerHTML = all.filter(i => i.hot).map(cardHTML).join(''); }
-
 /* tints as vars */
 document.documentElement.style.setProperty('--t1','#0c6a46');
 document.documentElement.style.setProperty('--t2','#13538f');
 document.documentElement.style.setProperty('--t3','#5b8a1d');
+document.documentElement.style.setProperty('--t4','#8a2a6e');
+document.documentElement.style.setProperty('--t5','#9a5518');
+document.documentElement.style.setProperty('--t6','#3f3a9a');
+
+
+/* #########################################################
+   6. ACCUEIL (affichage) : en-tête, catégories, cartes produit, recherche
+   ######################################################### */
+$('#brand').textContent = CONFIG.name;
+$('#tag').textContent = CONFIG.tagline;
+$('#sub').textContent = CONFIG.sub;
+document.title = CONFIG.name;
+
+const mediaHTML = i => i.image ? `<img src="${i.image}" alt="${i.name}" loading="lazy" onerror="this.remove()">` : '';
+const tiers = i => (Array.isArray(i.prices) && i.prices.length) ? i.prices : null;
+const minPrice = i => { const t = tiers(i); if (!t) return i.price; return Math.min(...t.flatMap(r => Object.keys(CONFIG.modes).map(k => r[k])).filter(x => x != null)); };
+const hasFlv = i => Array.isArray(i.flavors) && i.flavors.length;
+const cardHTML = i => { const t = tiers(i); const more = t || hasFlv(i); return `<div class="card glass" data-open="${i.id}"><div class="thumb" style="--tint:var(--${i.tint})">${i.emoji}${mediaHTML(i)}</div>
+  <button class="fav" data-fav="${i.id}" aria-label="Favori">${favs.has(i.id)?'💚':'🤍'}</button>
+  <h3>${i.name}</h3><small>${i.desc}</small>
+  <div class="row"><span class="price">${t ? 'dès ' : ''}${money(minPrice(i))}</span>${more
+    ? `<button class="add more" data-open="${i.id}" aria-label="Voir ${i.name}">›</button>`
+    : `<button class="add" data-add="${i.id}" aria-label="Ajouter ${i.name}">+</button>`}</div></div>`; };
+
+$('#cats').innerHTML = CONFIG.categories.map(c =>
+  `<button class="tile ${c.cls}" data-cat="${c.id}"><div class="em">${c.emoji}</div>${c.image ? `<img class="bgm" src="${c.image}" alt="" onerror="this.remove()">` : ''}<h3 class="disp">${c.name}</h3><span class="pill">${c.items.length} articles</span></button>`).join('');
 
 function show(id){
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + id));
@@ -278,37 +444,6 @@ function openCat(id){
   $('#grid').innerHTML = c.items.map(i => cardHTML({...i, tint:c.tint})).join('');
   show('cat');
 }
-const count = () => Object.values(cart).reduce((a,l) => a + l.qty, 0);
-const sum = () => Object.values(cart).reduce((a,l) => a + l.qty * l.item.price, 0);
-
-function render(){
-  const n = count();
-  $('#badge').style.display = n ? 'grid' : 'none';
-  $('#badge').textContent = n;
-  $('#cbar').classList.toggle('on', n > 0);
-  $('#cbarN').textContent = n + (n > 1 ? ' articles' : ' article') + ' · Voir le panier';
-  $('#cbarT').textContent = money(sum());
-  const lines = Object.values(cart);
-  $('#lines').innerHTML = lines.length ? lines.map(l =>
-    `<div class="line"><div class="e" style="--tint:var(--${l.item.tint})">${l.item.emoji}</div><div class="n">${l.item.name}<small>${money(l.item.price)}</small></div>
-     <div class="qty"><button data-dec="${l.item.id}">−</button><b>${l.qty}</b><button data-inc="${l.item.id}">+</button></div></div>`).join('')
-    : '<p class="empty">Ton panier est vide.<br>Ajoute un article depuis une catégorie.</p>';
-  $('#total').textContent = money(sum());
-  $('#order').style.display = lines.length ? 'block' : 'none';
-}
-let tt;
-function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1400); }
-function change(id, d){
-  const item = all.find(i => i.id === id);
-  const l = cart[id] || (cart[id] = { item, qty:0 });
-  l.qty += d;
-  if (l.qty <= 0) delete cart[id];
-  else if (d > 0) toast(item.name + ' ajouté');
-  tg?.HapticFeedback?.impactOccurred('light');
-  render();
-}
-const sheet = o => { $('#sheet').classList.toggle('on', o); $('#bg').classList.toggle('on', o); };
-
 function search(v){
   v = v.trim().toLowerCase();
   $('#home-body').hidden = !!v; $('#results').hidden = !v;
@@ -319,11 +454,149 @@ function search(v){
 }
 $('#q').addEventListener('input', e => search(e.target.value));
 
+
+/* #########################################################
+   7. INFO (affichage)
+   ######################################################### */
+$('#about').textContent = INFO.about;
+$('#payment').textContent = INFO.payment;
+$('#hours').textContent = INFO.hours;
+$('#verif').textContent = INFO.verif;
+
+
+/* #########################################################
+   8. LIENS (affichage)
+   ######################################################### */
+$('#links').innerHTML = LIENS.map(l =>
+  `<button class="link glass" data-url="${l.url}"><i>${l.icon}</i><div><b>${l.title}</b><small>${l.desc}</small></div></button>`).join('');
+
+
+/* #########################################################
+   9. PANIER
+   ######################################################### */
+const count = () => Object.values(cart).reduce((a,l) => a + l.qty, 0);
+const sum = () => Object.values(cart).reduce((a,l) => a + l.qty * l.price, 0);
+
+function render(){
+  const n = count();
+  $('#badge').style.display = n ? 'grid' : 'none';
+  $('#badge').textContent = n;
+  $('#cbar').classList.toggle('on', n > 0);
+  $('#cbarN').textContent = n + (n > 1 ? ' articles' : ' article') + ' · Voir le panier';
+  $('#cbarT').textContent = money(sum());
+  const lines = Object.values(cart);
+  $('#lines').innerHTML = lines.length ? lines.map(l =>
+    `<div class="line"><div class="e" style="--tint:var(--${l.item.tint})">${l.item.emoji}</div><div class="n">${l.item.name}<small>${l.label ? l.label + ' · ' : ''}${l.flavor ? 'Strains : ' + l.flavor + ' · ' : ''}${money(l.price)}</small></div>
+     <div class="qty"><button data-dec="${l.key}">−</button><b>${l.qty}</b><button data-inc="${l.key}">+</button></div></div>`).join('')
+    : '<p class="empty">Ton panier est vide.<br>Ajoute un article depuis une catégorie.</p>';
+  $('#total').textContent = money(sum());
+  $('#order').style.display = lines.length ? 'block' : 'none';
+}
+let tt;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1400); }
+function change(key, d){
+  const l = cart[key]; if (!l) return;
+  l.qty += d;
+  if (l.qty <= 0) delete cart[key];
+  tg?.HapticFeedback?.impactOccurred('light');
+  render();
+}
+function addLine(it, key, label, price, flavor, mode, size){
+  const l = cart[key] || (cart[key] = { key, item:it, label, price, flavor:flavor || '', mode:mode || '', size:size || '', qty:0 });
+  l.qty++;
+  toast(it.name + ' ajouté');
+  tg?.HapticFeedback?.impactOccurred('light');
+  render();
+}
+
+const sheet = o => { $('#sheet').classList.toggle('on', o); $('#bg').classList.toggle('on', o); };
+
+
+/* #########################################################
+   10. FICHE PRODUIT (vidéo, strains, prix)
+   ######################################################### */
+const hintHTML = i => {
+  const F = hasFlv(i), T = tiers(i);
+  if (!F && !T) return '';
+  const M = CONFIG.modes;
+  const txt = F && T ? 'Choisis ton <b>strain</b>, puis ton <b>prix</b> : ' + M.delivery.icon + ' livraison ou ' + M.meetup.icon + ' meet up.'
+            : F ? 'Choisis ton <b>strain</b> avant d’ajouter au panier.'
+            : 'Choisis ton <b>prix</b> : ' + M.delivery.icon + ' livraison ou ' + M.meetup.icon + ' meet up.';
+  return `<div class="hint"><span>👆</span><div>${txt}</div></div>`;
+};
+const lockMode = () => { const l = Object.values(cart).find(x => x.mode); return l ? l.mode : null; };
+const lockHTML = () => { const m = lockMode(); if (!m) return ''; const M = CONFIG.modes[m];
+  return `<div class="hint"><span>🔒</span><div>Ton panier est en <b>${M.icon} ${M.name}</b> : tu ne peux choisir que ce service. Vide ton panier pour en changer.</div></div>`; };
+let cur = null, sel = null, flv = null;
+function refreshBtn(){
+  const b = $('#dadd'); if (!b || !cur) return;
+  const t = tiers(cur), F = hasFlv(cur);
+  const ready = (!F || flv) && (!t || sel);
+  b.disabled = !ready;
+  b.textContent = F && !flv ? 'Choisis un strain' : (t && !sel ? 'Choisis une option' : 'Ajouter au panier · ' + money(t ? t[sel.n][sel.k] : cur.price));
+}
+function openDetail(id){
+  const it = all.find(x => x.id === id); if (!it) return;
+  cur = it; sel = null; flv = null;
+  const t = tiers(it), M = CONFIG.modes, keys = Object.keys(M);
+  const vsrc = it.video || ('videos/' + it.id + '.mp4');
+  const media = mediaHTML(it) + `<video src="${vsrc}" ${it.image ? `poster="${it.image}"` : ''} autoplay muted loop playsinline controls onerror="this.remove()"></video>`;
+  const grid = t
+    ? `<div class="pgrid" style="grid-template-columns:1.3fr repeat(${keys.length},1fr)"><span></span>${keys.map(k => `<div class="ph">${M[k].icon}<small>${M[k].name}</small></div>`).join('')}
+       ${t.map((r, n) => `<div class="pl">${r.label}</div>` + keys.map(k => r[k] != null ? `<button class="pc${lockMode() && lockMode() !== k ? ' lock' : ''}" data-pick="${n}|${k}">${money(r[k])}</button>` : `<span class="pc none">—</span>`).join('')).join('')}</div>`
+    : `<div class="single">${money(it.price)}</div>`;
+  $('#dcontent').innerHTML = `<div class="dmedia" style="--tint:var(--${it.tint})">${it.emoji}${media}<button class="dclose" data-dclose aria-label="Fermer">✕</button></div>
+    <div class="dbody"><h2 class="disp">${it.name}</h2><p>${it.info || it.desc}</p>${hintHTML(it)}${lockHTML()}${hasFlv(it) ? `<div class="ftitle">Strains disponibles</div><div class="flv">${it.flavors.map(f => `<button class="fc" data-flv="${f}">${f}</button>`).join('')}</div>` : ''}${grid}</div>
+    <div class="dbar"><button class="cta" id="dadd"></button></div>`;
+  refreshBtn();
+  $('#dsheet').scrollTop = 0;
+  $('#dsheet').classList.add('on'); $('#dbg').classList.add('on');
+  tg?.BackButton.show();
+}
+function closeDetail(){
+  $('#dsheet').classList.remove('on'); $('#dbg').classList.remove('on');
+  setTimeout(() => { if (!$('#dsheet').classList.contains('on')) $('#dcontent').innerHTML = ''; }, 400);
+  cur = null; sel = null; flv = null;
+  if (tg) document.querySelector('.view.on').id === 'v-cat' ? tg.BackButton.show() : tg.BackButton.hide();
+}
+
+
+/* #########################################################
+   11. CLICS ET DÉMARRAGE
+   ######################################################### */
+
 document.addEventListener('click', e => {
-  const t = e.target.closest('button'); if (!t) return;
+  const t = e.target.closest('button');
+  if (!t){ const c = e.target.closest('[data-open]'); if (c) openDetail(c.dataset.open); return; }
   if (t.dataset.go) nav(t.dataset.go);
   else if (t.dataset.cat) openCat(t.dataset.cat);
-  else if (t.dataset.add) change(t.dataset.add, 1);
+  else if (t.dataset.add){ const it = all.find(x => x.id === t.dataset.add); if (it) addLine(it, it.id, '', it.price); }
+  else if (t.dataset.open) openDetail(t.dataset.open);
+  else if (t.hasAttribute('data-dclose')) closeDetail();
+  else if (t.dataset.flv){
+    flv = t.dataset.flv;
+    document.querySelectorAll('.fc.sel').forEach(b => b.classList.remove('sel')); t.classList.add('sel');
+    refreshBtn(); tg?.HapticFeedback?.selectionChanged();
+  }
+  else if (t.dataset.pick){
+    const [n, k] = t.dataset.pick.split('|');
+    if (lockMode() && lockMode() !== k){ toast('Panier en ' + CONFIG.modes[lockMode()].name + ' uniquement'); return; } sel = { n:+n, k };
+    document.querySelectorAll('.pc.sel').forEach(b => b.classList.remove('sel')); t.classList.add('sel');
+    refreshBtn();
+    tg?.HapticFeedback?.selectionChanged();
+  }
+  else if (t.id === 'dadd'){
+    if (!cur) return;
+    const T = tiers(cur), F = hasFlv(cur);
+    if (F && !flv) return;
+    const fk = F ? '|' + flv : '';
+    if (T){
+      if (!sel || (lockMode() && lockMode() !== sel.k)) return;
+      const r = T[sel.n], M = CONFIG.modes[sel.k];
+      addLine(cur, cur.id + '|' + sel.n + '|' + sel.k + fk, r.label + ' ' + M.icon + ' ' + M.name, r[sel.k], flv, sel.k, r.label);
+    } else addLine(cur, cur.id + fk, '', cur.price, flv);
+    closeDetail();
+  }
   else if (t.dataset.inc) change(t.dataset.inc, 1);
   else if (t.dataset.dec) change(t.dataset.dec, -1);
   else if (t.dataset.fav){ const id = t.dataset.fav; favs.has(id) ? favs.delete(id) : favs.add(id); document.querySelectorAll(`[data-fav="${id}"]`).forEach(b => b.textContent = favs.has(id) ? '💚' : '🤍'); tg?.HapticFeedback?.selectionChanged(); }
@@ -336,16 +609,19 @@ document.addEventListener('click', e => {
     if (!lines.length) return;
     const msg = "Hey Salut 👋 , voici la commande que j’aimerai passer s’il vous plaît 🙏🏻\n\n" +
       "Les produits suivants :\n\n" +
-      lines.map(l => "• " + l.qty + " × " + l.item.name + " (" + money(l.item.price * l.qty) + ")").join("\n") +
+      lines.map(l => "• " + (l.qty > 1 ? l.qty + " × " : "") + l.item.name + (l.size ? " (" + l.size + ")" : "") + (l.flavor ? " | Strains : " + l.flavor : "") + (l.mode ? "\n" + CONFIG.modes[l.mode].name + " " + CONFIG.modes[l.mode].icon : "")).join("\n\n") +
       "\n\nTotal : " + money(sum()) +
-      "\n\nNuméro téléphone : \nAdresse : ";
+      (lines.some(l => l.mode === 'delivery') ? "\n\nNuméro téléphone : \nAdresse : " : "");
     const url = "https://t.me/" + CONFIG.contact + "?text=" + encodeURIComponent(msg);
     if (tg) tg.openTelegramLink(url); else window.open(url, '_blank');
+    Object.keys(cart).forEach(k => delete cart[k]);
+    render(); sheet(false);
   }
 });
 $('#bg').addEventListener('click', () => sheet(false));
-tg?.BackButton.onClick(() => show('home'));
-renderRail(); render();
+$('#dbg').addEventListener('click', closeDetail);
+tg?.BackButton.onClick(() => $('#dsheet').classList.contains('on') ? closeDetail() : show('home'));
+render();
 </script>
 <script>
 /* Fond galaxie verte (discret) */
