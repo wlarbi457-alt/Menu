@@ -33,7 +33,7 @@ button{cursor:pointer}
 
 .view{display:none}.view.on{display:block}
 .hero{text-align:center;padding:4px 0 18px}
-.logo{display:block;margin:0 auto;width:min(300px,80%);height:auto;aspect-ratio:1;border-radius:50%;-webkit-mask-image:radial-gradient(circle,#000 62%,transparent 71%);mask-image:radial-gradient(circle,#000 62%,transparent 71%);animation:float 7s ease-in-out infinite}
+.logo{display:block;margin:0 auto;width:min(300px,80%);height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 0 24px rgba(25,227,138,.45));animation:float 7s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-8px)}}
 .hero h1{font-size:23px;font-weight:700;line-height:1.15;margin-top:2px}
 .hero p{color:var(--mute);margin:8px auto 0;max-width:32ch;line-height:1.5}
@@ -118,9 +118,14 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
 .tile:has(.bgm)::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.05) 65%);z-index:1}
 .tile h3,.tile .pill{position:relative;z-index:2}
 .fav{z-index:3}
+.ghost{width:100%;height:52px;margin-top:10px;border-radius:99px;border:1px solid var(--edge);background:rgba(255,255,255,.06);font-weight:700;font-size:15px;color:var(--ink)}
+html{background:var(--bg)}
+body{background:transparent!important}
+#galaxy{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.9}
 </style>
 </head>
 <body>
+<canvas id="galaxy" aria-hidden="true"></canvas>
 
 <header class="top">
   <div class="brand" id="brand"></div>
@@ -130,7 +135,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
 <main>
   <section class="view on" id="v-home">
     <div class="hero">
-      <img class="logo" src="logo.jpg?v=1" alt="Logo Good Thx" width="640" height="640">
+      <img class="logo" src="logo.png?v=1" alt="Logo Good Thx" width="640" height="640">
       <h1 id="tag"></h1><p id="sub"></p>
     </div>
     <label class="search glass"><span>🔎</span><input id="q" type="search" placeholder="Rechercher un produit" autocomplete="off"></label>
@@ -179,6 +184,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
   <div id="lines"></div>
   <div class="total"><span>Total</span><span id="total">0 €</span></div>
   <button class="cta" id="order">Commander</button>
+  <button class="ghost" id="keep">Poursuivre mes achats</button>
 </aside>
 <div class="toast glass" id="toast"></div>
 
@@ -323,6 +329,7 @@ document.addEventListener('click', e => {
   else if (t.dataset.fav){ const id = t.dataset.fav; favs.has(id) ? favs.delete(id) : favs.add(id); document.querySelectorAll(`[data-fav="${id}"]`).forEach(b => b.textContent = favs.has(id) ? '💚' : '🤍'); tg?.HapticFeedback?.selectionChanged(); }
   else if (t.dataset.url) tg ? (t.dataset.url.includes('t.me') ? tg.openTelegramLink(t.dataset.url) : tg.openLink(t.dataset.url)) : window.open(t.dataset.url,'_blank');
   else if (t.id === 'back') show('home');
+  else if (t.id === 'keep') sheet(false);
   else if (t.id === 'openCart' || t.id === 'cbar') sheet(true);
   else if (t.id === 'order'){
     const lines = Object.values(cart);
@@ -339,6 +346,56 @@ document.addEventListener('click', e => {
 $('#bg').addEventListener('click', () => sheet(false));
 tg?.BackButton.onClick(() => show('home'));
 renderRail(); render();
+</script>
+<script>
+/* Fond galaxie verte (discret) */
+(function(){
+  const cv=document.getElementById('galaxy'), cx=cv.getContext('2d');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W,H,D,stars=[],dust=[];
+  const R=Math.random;
+  function init(){
+    D=Math.min(devicePixelRatio||1,2);
+    W=cv.width=innerWidth*D; H=cv.height=innerHeight*D;
+    const base=Math.max(W,H);
+    stars=Array.from({length:130},()=>({x:R()*W,y:R()*H,r:(.4+R()*1.1)*D,p:R()*6.28,s:.4+R()*1.2}));
+    dust=Array.from({length:650},(_,i)=>{
+      const rr=Math.pow(R(),.75), arm=i%3;
+      return {rr, a:arm*2.094+rr*5.2+(R()-.5)*.55, z:(.5+R()*1.4)*D, g:R(), R:rr*base*.62};
+    });
+  }
+  let last=0;
+  function draw(t){
+    if(!still && t-last<33){ requestAnimationFrame(draw); return; }
+    last=t; const T=t/1000;
+    cx.clearRect(0,0,W,H);
+    cx.globalCompositeOperation='lighter';
+    const gx=W*.5, gy=H*.36, rot=-.35, sx=1, sy=.42;
+    // lueur du noyau
+    const rg=cx.createRadialGradient(gx,gy,0,gx,gy,Math.max(W,H)*.32);
+    rg.addColorStop(0,'rgba(120,255,170,.30)'); rg.addColorStop(.35,'rgba(25,227,138,.12)'); rg.addColorStop(1,'rgba(0,0,0,0)');
+    cx.fillStyle=rg; cx.fillRect(0,0,W,H);
+    // étoiles
+    for(const s of stars){
+      const a=.25+.45*(.5+.5*Math.sin(T*s.s+s.p));
+      cx.fillStyle='rgba(200,255,225,'+a.toFixed(2)+')';
+      cx.beginPath(); cx.arc(s.x,s.y,s.r,0,6.283); cx.fill();
+    }
+    // spirale (rotation lente, plus rapide au centre)
+    const c=Math.cos(rot), n=Math.sin(rot);
+    for(const d of dust){
+      const ang=d.a+T*(.05+.12*(1-d.rr));
+      const px=Math.cos(ang)*d.R*sx, py=Math.sin(ang)*d.R*sy;
+      const x=gx+px*c-py*n, y=gy+px*n+py*c;
+      const a=(.10+.30*(1-d.rr))*(.6+.4*d.g);
+      cx.fillStyle=d.g>.7?'rgba(182,255,120,'+a.toFixed(2)+')':'rgba(40,235,130,'+a.toFixed(2)+')';
+      cx.fillRect(x,y,d.z,d.z);
+    }
+    if(!still) requestAnimationFrame(draw);
+  }
+  init(); addEventListener('resize',init);
+  requestAnimationFrame(draw);
+})();
 </script>
 </body>
 </html>
