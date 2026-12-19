@@ -673,7 +673,8 @@ render();
 (function(){
   const c = document.getElementById('snow'), x = c.getContext('2d');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W, H, D, flakes = [];
+  const R = Math.random;
+  let W, H, D, flakes = [], bursts = [];
 
   function resize(){
     D = Math.min(devicePixelRatio || 1, 2);
@@ -682,22 +683,59 @@ render();
   }
   resize(); addEventListener('resize', resize);
 
-  for (let i = 0; i < 70; i++) flakes.push({
-    x: Math.random() * W,
-    y: Math.random() * H,
-    r: Math.random() * 2.2 + .8,
-    s: Math.random() * .9 + .4,
-    d: Math.random() * Math.PI * 2
+  /* neige de fond : plus dense */
+  for (let i = 0; i < 180; i++) flakes.push({
+    x: R() * W, y: R() * H,
+    r: R() * 2.4 + .6,
+    s: R() * 1 + .4,
+    d: R() * Math.PI * 2
   });
+
+  /* flocons au clic / au toucher, n'importe où */
+  addEventListener('pointerdown', e => {
+    if (still) return;
+    const px = e.clientX * D, py = e.clientY * D;
+    for (let i = 0; i < 16; i++){
+      const a = R() * Math.PI * 2, v = (1 + R() * 3) * D;
+      bursts.push({
+        x: px, y: py,
+        vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1.5 * D,
+        size: (10 + R() * 14) * D,
+        rot: R() * 6.28, vr: (R() - .5) * .12,
+        life: 60 + R() * 40, max: 100
+      });
+    }
+    if (bursts.length > 300) bursts.splice(0, bursts.length - 300);
+  }, { passive: true });
 
   (function draw(){
     x.clearRect(0, 0, W, H);
-    x.fillStyle = 'rgba(220,255,235,.8)';
+
+    /* neige de fond */
+    x.fillStyle = 'rgba(220,255,235,.85)';
     for (const f of flakes){
       if (!still){ f.y += f.s * D; f.d += .01; f.x += Math.sin(f.d) * .5 * D; }
-      if (f.y > H){ f.y = -5; f.x = Math.random() * W; }
+      if (f.y > H){ f.y = -5; f.x = R() * W; }
       x.beginPath(); x.arc(f.x, f.y, f.r * D, 0, Math.PI * 2); x.fill();
     }
+
+    /* flocons du clic */
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillStyle = 'rgb(220,255,235)';
+    for (let i = bursts.length - 1; i >= 0; i--){
+      const b = bursts[i];
+      b.x += b.vx; b.y += b.vy;
+      b.vy += .05 * D; b.vx *= .985; b.rot += b.vr; b.life--;
+      if (b.life <= 0){ bursts.splice(i, 1); continue; }
+      x.globalAlpha = Math.min(1, b.life / 40);
+      x.save();
+      x.translate(b.x, b.y); x.rotate(b.rot);
+      x.font = b.size + 'px sans-serif';
+      x.fillText('❄', 0, 0);
+      x.restore();
+    }
+    x.globalAlpha = 1;
+
     requestAnimationFrame(draw);
   })();
 })();
