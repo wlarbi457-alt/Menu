@@ -615,6 +615,7 @@ $('#dbg').addEventListener('click', closeDetail);
 tg?.BackButton.onClick(() => $('#dsheet').classList.contains('on') ? closeDetail() : show('home'));
 render();
 </script>
+
 <script>
 /* Fond galaxie verte (discret) */
 (function(){
@@ -663,6 +664,42 @@ render();
   }
   init(); addEventListener('resize',init);
   requestAnimationFrame(draw);
+})();
+</script>
+
+<!-- Flocons de Noël -->
+<canvas id="snow" style="position:fixed;inset:0;pointer-events:none;z-index:9999"></canvas>
+<script>
+(function(){
+  const c = document.getElementById('snow'), x = c.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W, H, D, flakes = [];
+
+  function resize(){
+    D = Math.min(devicePixelRatio || 1, 2);
+    W = c.width = innerWidth * D;
+    H = c.height = innerHeight * D;
+  }
+  resize(); addEventListener('resize', resize);
+
+  for (let i = 0; i < 70; i++) flakes.push({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    r: Math.random() * 2.2 + .8,
+    s: Math.random() * .9 + .4,
+    d: Math.random() * Math.PI * 2
+  });
+
+  (function draw(){
+    x.clearRect(0, 0, W, H);
+    x.fillStyle = 'rgba(220,255,235,.8)';
+    for (const f of flakes){
+      if (!still){ f.y += f.s * D; f.d += .01; f.x += Math.sin(f.d) * .5 * D; }
+      if (f.y > H){ f.y = -5; f.x = Math.random() * W; }
+      x.beginPath(); x.arc(f.x, f.y, f.r * D, 0, Math.PI * 2); x.fill();
+    }
+    requestAnimationFrame(draw);
+  })();
 })();
 </script>
 </body>
