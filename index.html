@@ -674,7 +674,7 @@ render();
   const c = document.getElementById('snow'), x = c.getContext('2d');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const R = Math.random;
-  let W, H, D, flakes = [], bursts = [];
+  let W, H, D, flakes = [], bursts = [], lastBurst = 0;
 
   function resize(){
     D = Math.min(devicePixelRatio || 1, 2);
@@ -683,7 +683,7 @@ render();
   }
   resize(); addEventListener('resize', resize);
 
-  /* neige de fond : plus dense */
+  /* neige de fond */
   for (let i = 0; i < 180; i++) flakes.push({
     x: R() * W, y: R() * H,
     r: R() * 2.4 + .6,
@@ -691,34 +691,35 @@ render();
     d: R() * Math.PI * 2
   });
 
-/* flocons au clic / au toucher, n'importe où */
-let lastBurst = 0;
-function burst(cx, cy){
-  if (still) return;
-  const now = performance.now();
-  if (now - lastBurst < 40) return; /* évite le doublon touchstart + pointerdown */
-  lastBurst = now;
-  const px = cx * D, py = cy * D;
-  for (let i = 0; i < 16; i++){
-    const a = R() * Math.PI * 2, v = (1 + R() * 3) * D;
-    bursts.push({
-      x: px, y: py,
-      vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1.5 * D,
-      size: (10 + R() * 14) * D,
-      rot: R() * 6.28, vr: (R() - .5) * .12,
-      life: 60 + R() * 40, max: 100
-    });
+  /* flocons au clic / toucher */
+  function burst(cx, cy){
+    if (still) return;
+    const now = performance.now();
+    if (now - lastBurst < 40) return;
+    lastBurst = now;
+    const px = cx * D, py = cy * D;
+    for (let i = 0; i < 16; i++){
+      const a = R() * Math.PI * 2, v = (1 + R() * 3) * D;
+      bursts.push({
+        x: px, y: py,
+        vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1.5 * D,
+        size: (10 + R() * 14) * D,
+        rot: R() * 6.28, vr: (R() - .5) * .12,
+        life: 60 + R() * 40
+      });
+    }
+    if (bursts.length > 300) bursts.splice(0, bursts.length - 300);
   }
-  if (bursts.length > 300) bursts.splice(0, bursts.length - 300);
-}
-const opt = { capture: true, passive: true };
-addEventListener('pointerdown', e => burst(e.clientX, e.clientY), opt);
-addEventListener('touchstart', e => {
-  const t = e.touches[0]; if (t) burst(t.clientX, t.clientY);
-}, opt);
-addEventListener('mousedown', e => burst(e.clientX, e.clientY), opt);
+  const opt = { capture: true, passive: true };
+  addEventListener('pointerdown', e => burst(e.clientX, e.clientY), opt);
+  addEventListener('touchstart', e => {
+    const t = e.touches[0]; if (t) burst(t.clientX, t.clientY);
+  }, opt);
+  addEventListener('mousedown', e => burst(e.clientX, e.clientY), opt);
 
-    /* neige de fond */
+  function draw(){
+    x.clearRect(0, 0, W, H);
+
     x.fillStyle = 'rgba(220,255,235,.85)';
     for (const f of flakes){
       if (!still){ f.y += f.s * D; f.d += .01; f.x += Math.sin(f.d) * .5 * D; }
@@ -726,7 +727,6 @@ addEventListener('mousedown', e => burst(e.clientX, e.clientY), opt);
       x.beginPath(); x.arc(f.x, f.y, f.r * D, 0, Math.PI * 2); x.fill();
     }
 
-    /* flocons du clic */
     x.textAlign = 'center'; x.textBaseline = 'middle';
     x.fillStyle = 'rgb(220,255,235)';
     for (let i = bursts.length - 1; i >= 0; i--){
@@ -744,7 +744,8 @@ addEventListener('mousedown', e => burst(e.clientX, e.clientY), opt);
     x.globalAlpha = 1;
 
     requestAnimationFrame(draw);
-  })();
+  }
+  draw();
 })();
 </script>
 </body>
