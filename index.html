@@ -158,6 +158,21 @@ body{background:transparent!important}
 .fc.sel{background:var(--lime);color:#06150c;border-color:var(--lime);box-shadow:0 0 18px rgba(198,255,74,.4)}
 .tile h3{color:#fff!important}
 .tile .pill{color:#fff!important;background:rgba(0,0,0,.4)!important}
+
+/* ===== PANNEAU NOËL ===== */
+.marquee{flex:1;min-width:0;margin-right:12px;overflow:hidden;white-space:nowrap;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee .track{display:inline-flex;width:max-content;animation:scrollx 12s linear infinite}
+.marquee .track span{padding-right:28px}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+.tree{display:inline-block;font-style:normal;animation:tremble .35s linear infinite}
+@keyframes tremble{
+  0%,100%{transform:rotate(0) translateY(0)}
+  25%{transform:rotate(-9deg) translateY(-1px)}
+  50%{transform:rotate(0) translateY(1px)}
+  75%{transform:rotate(9deg) translateY(-1px)}
+}
 </style>
 </head>
 <body>
@@ -165,12 +180,17 @@ body{background:transparent!important}
 <canvas id="galaxy" aria-hidden="true"></canvas>
 
 <header class="top">
-  <div class="brand" id="brand"></div>
+  <div class="brand marquee" id="brand" aria-label="Joyeux Noël">
+    <div class="track">
+      <span><i class="tree">🎄</i> JOYEUX NOËL <i class="tree">🎄</i> JOYEUX NOËL </span>
+      <span aria-hidden="true"><i class="tree">🎄</i> JOYEUX NOËL <i class="tree">🎄</i> JOYEUX NOËL </span>
+    </div>
+  </div>
   <button class="cartbtn glass" id="openCart" aria-label="Panier">🛍️<span class="badge" id="badge">0</span></button>
 </header>
 
 <main>
-
+  
   <!-- ======== ACCUEIL ======== -->
   <section class="view on" id="v-home">
     <div class="hero">
@@ -402,7 +422,6 @@ document.documentElement.style.setProperty('--t6','#3f3a9a');
 /* #########################################################
    6. ACCUEIL (affichage) : en-tête, catégories, cartes produit, recherche
    ######################################################### */
-$('#brand').textContent = CONFIG.name;
 $('#tag').textContent = CONFIG.tagline;
 $('#sub').textContent = CONFIG.sub;
 document.title = CONFIG.name;
