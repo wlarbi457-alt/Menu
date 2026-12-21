@@ -160,7 +160,7 @@ body{background:transparent!important}
 .tile .pill{color:#fff!important;background:rgba(0,0,0,.4)!important}
 
 /* ===== PANNEAU NOËL ===== */
-.marquee{flex:1;min-width:0;margin-right:12px;overflow:hidden;white-space:nowrap;
+.marquee{cursor:pointer;flex:1;min-width:0;margin-right:12px;overflow:hidden;white-space:nowrap;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
   mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .marquee .track{display:inline-flex;width:max-content;animation:scrollx 12s linear infinite}
@@ -272,8 +272,7 @@ body{background:transparent!important}
     <img src="popup.JPG?v=1" alt="" onerror="this.remove()">
     <div class="pop-body">
       <h2 class="disp">Joyeux Noël 🎄</h2>
-      <p>Toute l'équipe Good THC vous souhaite de belles fêtes !
-🎅🎄 PAPA GOOD VOUS RÉSERVE UNE SURPRISE DE NOËL ! 🎁✨
+      <p>🎅🎄 PAPA GOOD VOUS RÉSERVE UNE SURPRISE DE NOËL ! 🎁✨
 
 Pour célébrer les fêtes comme il se doit, Papa Good vous offre un CADEAU SURPRISE pour chaque commande à partir de 200 € !
 
@@ -822,7 +821,10 @@ render();
   const p = document.getElementById('popup');
   if (!p) return;
   const close = () => p.classList.remove('on');
-  setTimeout(() => p.classList.add('on'), 400);
+  const open = () => p.classList.add('on');
+  setTimeout(open, 400);
+  const b = document.getElementById('brand');
+  if (b) b.addEventListener('click', open);
   p.addEventListener('click', e => {
     if (e.target === p || e.target.closest('[data-pclose]')) close();
   });
